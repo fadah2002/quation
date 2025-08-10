@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Quiz</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f8ff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+        #results {
+            margin-top: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+        hr {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>General Knowledge Quiz</h1>
+    <form id="quizForm"></form>
+    <button onclick="sQ()">Submit</button>
+    <div id="results"></div>
+</div>
+
+<script>
+    // Obfuscated JavaScript Code Below (Do not edit)
+    (function(){
+        const qz=[
+            {q:"1. What is the capital city of Kenya?",o:{a:"Mombasa",b:"Nairobi",c:"Kisumu"},c:"b"},
+            {q:"2. Who invented the light bulb?",o:{a:"Isaac Newton",b:"Albert Einstein",c:"Thomas Edison"},c:"c"},
+            {q:"3. What is the largest planet in our Solar System?",o:{a:"Earth",b:"Jupiter",c:"Saturn"},c:"b"},
+            {q:"4. What color is chlorophyll?",o:{a:"Blue",b:"Green",c:"Yellow"},c:"b"},
+            {q:"5. Which language is primarily spoken in Brazil?",o:{a:"Spanish",b:"French",c:"Portuguese"},c:"c"}
+        ];
+        const f=document.getElementById("quizForm"),r=document.getElementById("results");
+        qz.forEach((q,i)=>{
+            const d=document.createElement("div");
+            d.classList.add("question");
+            const p=document.createElement("p");
+            p.textContent=q.q;
+            d.appendChild(p);
+            for(let k in q.o){
+                const l=document.createElement("label");
+                l.innerHTML=`<input type="radio" name="q${i}" value="${k}"> ${q.o[k]}`;
+                d.appendChild(l);
+                d.appendChild(document.createElement("br"));
+            }
+            f.appendChild(d);
+        });
+
+        window.sQ=function(){
+            let s=0,op="";
+            qz.forEach((q,i)=>{
+                const rs=document.getElementsByName(`q${i}`);
+                let a=null;
+                rs.forEach(r=>{if(r.checked)a=r.value});
+                const ua=a?q.o[a]:"<em>Not Answered</em>";
+                const ca=q.o[q.c];
+                if(a===q.c){
+                    s++;
+                    op+=`<p class="correct">✅ ${q.q}<br>✔️ Your answer: ${ua}</p><hr>`;
+                }else{
+                    op+=`<p class="incorrect">❌ ${q.q}<br>Your answer: ${ua}<br>✅ Correct answer: ${ca}</p><hr>`;
+                }
+            });
+            op+=`<h3>You got ${s} out of ${qz.length} correct.</h3>`;
+            r.innerHTML=op;
+        }
+    })();
+</script>
+</body>
+</html>
